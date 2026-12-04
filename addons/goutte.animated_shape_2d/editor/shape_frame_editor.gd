@@ -19,7 +19,7 @@ const SHAPE_PREVIEW_SCRIPT := preload("./shape_preview.gd")
 ## This holds enough data to configure a CollisionShape2D per frame.
 var animated_shape: AnimatedShape2D
 ## Animation name of the AnimatedSprite2D we're targeting.
-var animation_name: String
+var animation_name: String  # TBD: why not StringName here ?
 ## Frame of the above animation we are targeting.
 var frame_index: int
 
@@ -30,7 +30,6 @@ var zoom_level := 1.0
 var background_color := Color.WEB_GRAY
 
 var undo_redo: EditorUndoRedoManager
-var history_frames: ShapeFrames2D
 
 
 signal frame_selected
@@ -64,21 +63,16 @@ func set_background_color(new_background_color: Color):
 
 func _enter_tree():
 	connect_to_animated_shape()
-	if self.animated_shape != null:
-		history_frames = self.animated_shape.shape_frames
-		if history_frames != null:
-			history_frames.editor_frame_replaced.connect(on_editor_frame_replaced)
+	connect_to_shape_frames()
 	connect_to_shape_frame()
 	add_tracker_to_collision_shape()
 	#print("SFE %s %d at index %d" % [self.animation_name, self.frame_index, get_index()])
 
 
 func _exit_tree():
-	if history_frames != null:
-		history_frames.editor_frame_replaced.disconnect(on_editor_frame_replaced)
-		history_frames = null
 	remove_tracker_from_collision_shape()
 	disconnect_from_shape_frame()
+	disconnect_from_shape_frames()
 	disconnect_from_animated_shape()
 	
 	remove_preview_of_shape_frame()
@@ -125,7 +119,7 @@ func get_shape_frame_including_fallbacks() -> ShapeFrame2D:
 		# For a brief moment, during update, we might have twice the amount of nodes.
 		# The old ones, being deleted, and the new ones.  So, this assertion fails.
 		# We could put an await after the queue_free but it creates a flicker.
-		# It works better to check is_queued_for_deletion() here instead.
+		# It looks better to check is_queued_for_deletion() here instead.
 		#assert(
 			#get_index() == -1 or get_index() == self.frame_index,
 			#"index %d != frame %d" % [get_index(), self.frame_index],
@@ -148,7 +142,7 @@ func get_shape_frame_including_fallbacks() -> ShapeFrame2D:
 	return actual_shape_frame
 
 
-#func get_shape_frame_datum() -> Shape2DFrameDatum:  # mmmmh i like this i think
+#func get_shape_frame_datum() -> Shape2DFrameDatum:  # mmmmh maybe?
 func get_shape_frame() -> ShapeFrame2D:
 	if self.animated_shape == null:
 		return null
@@ -164,13 +158,13 @@ func set_shape_frame(value: ShapeFrame2D):
 		return
 	if self.animated_shape.shape_frames == null:
 		return
-	disconnect_from_shape_frame()
+	#disconnect_from_shape_frame()
 	self.animated_shape.shape_frames.set_shape_frame(
 		self.animation_name, self.frame_index, value,
 	)
-	connect_to_shape_frame()
-	update()
-	emit_changed()
+	#connect_to_shape_frame()
+	#update()
+	#emit_changed()
 
 
 ## Connect to the edited Resource, in order to update the GUI in real time.
@@ -186,6 +180,24 @@ func disconnect_from_shape_frame():
 	if shape_frame != null:
 		if shape_frame.changed.is_connected(on_shape_frame_changed):
 			shape_frame.changed.disconnect(on_shape_frame_changed)
+
+
+func connect_to_shape_frames():
+	if not self.animated_shape:
+		return
+	if not self.animated_shape.shape_frames:
+		return
+	self.animated_shape.shape_frames.before_shape_frame_swapped.connect(on_before_shape_frame_swapped)
+	self.animated_shape.shape_frames.after_shape_frame_swapped.connect(on_after_shape_frame_swapped)
+
+
+func disconnect_from_shape_frames():
+	if not self.animated_shape:
+		return
+	if not self.animated_shape.shape_frames:
+		return
+	self.animated_shape.shape_frames.before_shape_frame_swapped.disconnect(on_before_shape_frame_swapped)
+	self.animated_shape.shape_frames.after_shape_frame_swapped.disconnect(on_after_shape_frame_swapped)
 
 
 func is_selected() -> bool:
@@ -385,7 +397,7 @@ func remove_tracker_from_collision_shape():
 
 
 func on_tracker_transform_changed():
-	# WARNING: Something VERY WRONG is happening in Godot here.
+	# WARNING: Something VERY WRONG is happening in Godot 4.7.2 here.
 	# If we don't read global_position, collision_shape.position is NOT up-to-date.
 	var _wtf_try_removing_me = self.collision_shape_tracker.global_position
 	
@@ -586,13 +598,24 @@ func update_from_preview_shape():
 func emit_changed():
 	self.changed.emit()
 
-func on_editor_frame_replaced(
-	animation: StringName, index: int, previous: ShapeFrame2D,
-) -> void:
+
+func on_before_shape_frame_swapped(
+	animation: StringName,
+	index: int,
+	previous: ShapeFrame2D,
+):
 	if animation != StringName(self.animation_name) or index != self.frame_index:
 		return
-	if previous != null and previous.changed.is_connected(on_shape_frame_changed):
-		previous.changed.disconnect(on_shape_frame_changed)
+	disconnect_from_shape_frame()
+
+
+func on_after_shape_frame_swapped(
+	animation: StringName,
+	index: int,
+	shape_frame: ShapeFrame2D,
+):
+	if animation != StringName(self.animation_name) or index != self.frame_index:
+		return
 	connect_to_shape_frame()
 	update()
 	emit_changed()
@@ -633,16 +656,16 @@ func _on_create_button_pressed():
 	else:
 		shape_frame.shape = RectangleShape2D.new()
 	if self.undo_redo != null:
-		# The animation panel can rebuild and free this control before undo.
-		var frames := self.animated_shape.shape_frames
 		self.undo_redo.create_action(
 			tr("Create Shape Frame"), UndoRedo.MERGE_DISABLE, self.animated_shape,
 		)
 		self.undo_redo.add_do_method(
-			frames, &"replace_editor_frame", self.animation_name, self.frame_index, shape_frame,
+			self.animated_shape.shape_frames, &"set_shape_frame",
+			self.animation_name, self.frame_index, shape_frame,
 		)
 		self.undo_redo.add_undo_method(
-			frames, &"replace_editor_frame", self.animation_name, self.frame_index, null,
+			self.animated_shape.shape_frames, &"set_shape_frame",
+			self.animation_name, self.frame_index, null,
 		)
 		self.undo_redo.commit_action()
 	else:

@@ -46,7 +46,7 @@ frame_progress = 0.14469872
 
 [node name="HitboxShape2D" type="CollisionShape2D" parent="." unique_id=894463024]
 visible = false
-position = Vector2(28, 10)
+position = Vector2(29, -17)
 shape = SubResource("RectangleShape2D_kp7sn")
 debug_color = Color(0.96862745, 0.15294118, 0.105882354, 0.41960785)
 

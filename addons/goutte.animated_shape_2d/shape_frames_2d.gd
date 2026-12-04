@@ -8,7 +8,7 @@ class_name ShapeFrames2D
 ## This is basically a mapping of ShapeFrame2D for each (animation name, frame).
 
 
-## This helps avoiding infinite loops in case you pass INF as frame index.
+## This helps avoid infinite loops in case you pass INF as frame index.
 ## If you hit that limit (what are you doing?!), it is safe to bump it up.
 const MAXIMUM_FRAMES_AMOUNT := 666
 
@@ -26,22 +26,20 @@ const MAXIMUM_FRAMES_AMOUNT := 666
 ## [/code]
 @export var data := Dictionary()
 
-## Emitted by editor history when a frame is replaced or removed.
-signal editor_frame_replaced(
-	animation_name: StringName, frame: int, previous: ShapeFrame2D,
+
+## Emitted when a shape frame object is added, replaced or removed.
+## This is NOT emitted when the configuration of a shape frame changes.
+## This is mostly used by the editor to update its listeners.
+signal before_shape_frame_swapped(
+	animation_name: StringName,
+	frame: int,
+	shape_frame: ShapeFrame2D, # this will not be used anymore & it can be null
 )
-
-
-## Applies an editor history change on the resource, not on a transient frame control.
-func replace_editor_frame(
-	animation_name: StringName, frame: int, shape_frame: ShapeFrame2D,
-) -> void:
-	var previous := get_shape_frame(animation_name, frame)
-	if shape_frame == null:
-		remove_shape_frame(animation_name, frame)
-	else:
-		set_shape_frame(animation_name, frame, shape_frame)
-	editor_frame_replaced.emit(animation_name, frame, previous)
+signal after_shape_frame_swapped(
+	animation_name: StringName,
+	frame: int,
+	shape_frame: ShapeFrame2D, # this shape frame is fresh & it can be null
+)
 
 
 ## Returns the shape frame data for the provided animation and frame.
@@ -64,14 +62,30 @@ func set_shape_frame(
 	frame: int,
 	shape_frame: ShapeFrame2D,
 ):
+	if shape_frame == null:
+		remove_shape_frame(animation_name, frame)
+		return
 	if not self.data.has(animation_name):
 		self.data[animation_name] = Array()
+	
+	# Adventures in Typing
+	# 1. Nope, type checking yells
+	#var animation_data: Array[ShapeFrame2D] = self.data[animation_name] as Array[ShapeFrame2D]
+	# 2. Nope, it copies
+	#var animation_data: Array[ShapeFrame2D]
+	#animation_data.assign(self.data[animation_name])
+	# 3. Works, but no sugar
 	var animation_data: Array = self.data[animation_name] as Array
-	frame = max(frame, 0)
-	frame = min(frame, MAXIMUM_FRAMES_AMOUNT)
+	
+	frame = maxi(frame, 0)
+	frame = mini(frame, MAXIMUM_FRAMES_AMOUNT)
 	if animation_data.size() <= frame:
 		animation_data.resize(frame + 1)
-	animation_data[frame] = shape_frame
+	var previous := animation_data[frame] as ShapeFrame2D
+	if shape_frame != previous:
+		before_shape_frame_swapped.emit(animation_name, frame, previous)
+		animation_data[frame] = shape_frame
+		after_shape_frame_swapped.emit(animation_name, frame, shape_frame)
 
 
 ## Removes the ShapeFrame2D datum for the provided key tuple.
@@ -81,7 +95,10 @@ func remove_shape_frame(animation_name: StringName, frame: int):
 		return
 	var animation_data: Array = self.data[animation_name] as Array
 	if animation_data.size() > frame:
+		var previous := animation_data[frame] as ShapeFrame2D
+		before_shape_frame_swapped.emit(animation_name, frame, previous)
 		animation_data[frame] = null
+		after_shape_frame_swapped.emit(animation_name, frame, null)
 
 
 # Example of a tentative procedural API to make this.
