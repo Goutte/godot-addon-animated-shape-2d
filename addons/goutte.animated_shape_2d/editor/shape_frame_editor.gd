@@ -158,13 +158,10 @@ func set_shape_frame(value: ShapeFrame2D):
 		return
 	if self.animated_shape.shape_frames == null:
 		return
-	#disconnect_from_shape_frame()
+	# This triggers signals we listen to in order to update the UI.
 	self.animated_shape.shape_frames.set_shape_frame(
 		self.animation_name, self.frame_index, value,
 	)
-	#connect_to_shape_frame()
-	#update()
-	#emit_changed()
 
 
 ## Connect to the edited Resource, in order to update the GUI in real time.
@@ -187,8 +184,8 @@ func connect_to_shape_frames():
 		return
 	if not self.animated_shape.shape_frames:
 		return
-	self.animated_shape.shape_frames.before_shape_frame_swapped.connect(on_before_shape_frame_swapped)
-	self.animated_shape.shape_frames.after_shape_frame_swapped.connect(on_after_shape_frame_swapped)
+	self.animated_shape.shape_frames.before_shape_frame_set.connect(on_before_shape_frame_set)
+	self.animated_shape.shape_frames.after_shape_frame_set.connect(on_after_shape_frame_set)
 
 
 func disconnect_from_shape_frames():
@@ -196,8 +193,8 @@ func disconnect_from_shape_frames():
 		return
 	if not self.animated_shape.shape_frames:
 		return
-	self.animated_shape.shape_frames.before_shape_frame_swapped.disconnect(on_before_shape_frame_swapped)
-	self.animated_shape.shape_frames.after_shape_frame_swapped.disconnect(on_after_shape_frame_swapped)
+	self.animated_shape.shape_frames.before_shape_frame_set.disconnect(on_before_shape_frame_set)
+	self.animated_shape.shape_frames.after_shape_frame_set.disconnect(on_after_shape_frame_set)
 
 
 func is_selected() -> bool:
@@ -262,23 +259,15 @@ func update():
 		*
 		collision_shape_parent_transform
 	)
-	if self.animated_shape.animated_sprite.centered:
-		var centerize = func():
-			if not is_inside_tree():
-				await tree_entered
-			# We wait for %SpriteFrameTexture to be sized by the engine
-			await get_tree().process_frame
-			assert(self.zoom_level != 0)
-			%Origin.position += (
-				(%SpriteFrameTexture as TextureRect).get_size()
-				*
-				0.5
-			) / self.zoom_level
-		centerize.call_deferred()
 	
-	%Origin.position -= (
-		self.animated_shape.animated_sprite.offset
-	)
+	if self.animated_shape.animated_sprite.centered:
+		%Origin.position += (
+			%SpriteFrameTexture.custom_minimum_size
+			*
+			0.5
+		) / self.zoom_level
+	
+	%Origin.position -= self.animated_shape.animated_sprite.offset
 	
 	# At this point, if there is no database, GTFO
 	if self.animated_shape.shape_frames == null:
@@ -555,6 +544,7 @@ func get_mouse_mode_button_by_icon(icon_name: StringName) -> Button:
 	return null
 
 
+# Handy dev tool to help setting up the hack get_mouse_mode_button_by_icon
 #func dump_main_screen_children():
 	#var main_screen: Control = EditorInterface.get_editor_main_screen()
 	#for child in main_screen.get_children():
@@ -564,7 +554,7 @@ func get_mouse_mode_button_by_icon(icon_name: StringName) -> Button:
 func on_preview_shape_rectangle_changed():
 	# We defer the call because transform notifications are synchronous
 	# and we modify position and rotation independently.
-	# We would not need to deferif  we were to modify the transform in one pass.
+	# We would not need to defer if we were to modify the transform in one pass.
 	update_from_preview_shape.call_deferred()
 
 
@@ -599,7 +589,7 @@ func emit_changed():
 	self.changed.emit()
 
 
-func on_before_shape_frame_swapped(
+func on_before_shape_frame_set(
 	animation: StringName,
 	index: int,
 	previous: ShapeFrame2D,
@@ -609,7 +599,7 @@ func on_before_shape_frame_swapped(
 	disconnect_from_shape_frame()
 
 
-func on_after_shape_frame_swapped(
+func on_after_shape_frame_set(
 	animation: StringName,
 	index: int,
 	shape_frame: ShapeFrame2D,

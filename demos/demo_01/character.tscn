@@ -27,7 +27,7 @@ shape = SubResource("RectangleShape2D_swo26")
 [sub_resource type="Resource" id="Resource_h462g"]
 script = ExtResource("3_cpy4u")
 data = {
-&"idle": [null, null, null],
+&"idle": [null, null, null, null, null],
 &"slash": [null, null, null, SubResource("Resource_qrhn3"), SubResource("Resource_qrhn3"), SubResource("Resource_qrhn3"), SubResource("Resource_qrhn3")],
 &"slash_combo": [null, null, null, SubResource("Resource_ypw5u"), SubResource("Resource_ypw5u"), SubResource("Resource_ypw5u"), SubResource("Resource_ypw5u")]
 }
@@ -41,8 +41,6 @@ texture_filter = 1
 position = Vector2(0, -32)
 sprite_frames = ExtResource("1_gkf8d")
 animation = &"idle"
-frame = 1
-frame_progress = 0.14469872
 
 [node name="HitboxShape2D" type="CollisionShape2D" parent="." unique_id=894463024]
 visible = false

@@ -29,13 +29,13 @@ const MAXIMUM_FRAMES_AMOUNT := 666
 
 ## Emitted when a shape frame object is added, replaced or removed.
 ## This is NOT emitted when the configuration of a shape frame changes.
-## This is mostly used by the editor to update its listeners.
-signal before_shape_frame_swapped(
+## This is for example used by the editor to update its listeners.
+signal before_shape_frame_set(
 	animation_name: StringName,
 	frame: int,
 	shape_frame: ShapeFrame2D, # this will not be used anymore & it can be null
 )
-signal after_shape_frame_swapped(
+signal after_shape_frame_set(
 	animation_name: StringName,
 	frame: int,
 	shape_frame: ShapeFrame2D, # this shape frame is fresh & it can be null
@@ -83,9 +83,9 @@ func set_shape_frame(
 		animation_data.resize(frame + 1)
 	var previous := animation_data[frame] as ShapeFrame2D
 	if shape_frame != previous:
-		before_shape_frame_swapped.emit(animation_name, frame, previous)
+		before_shape_frame_set.emit(animation_name, frame, previous)
 		animation_data[frame] = shape_frame
-		after_shape_frame_swapped.emit(animation_name, frame, shape_frame)
+		after_shape_frame_set.emit(animation_name, frame, shape_frame)
 
 
 ## Removes the ShapeFrame2D datum for the provided key tuple.
@@ -96,9 +96,9 @@ func remove_shape_frame(animation_name: StringName, frame: int):
 	var animation_data: Array = self.data[animation_name] as Array
 	if animation_data.size() > frame:
 		var previous := animation_data[frame] as ShapeFrame2D
-		before_shape_frame_swapped.emit(animation_name, frame, previous)
+		before_shape_frame_set.emit(animation_name, frame, previous)
 		animation_data[frame] = null
-		after_shape_frame_swapped.emit(animation_name, frame, null)
+		after_shape_frame_set.emit(animation_name, frame, null)
 
 
 # Example of a tentative procedural API to make this.
