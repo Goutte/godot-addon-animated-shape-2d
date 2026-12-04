@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://ceaadrpnponrv" path="res://addons/goutte.animated_shape_2d/editor/icons/shift_left.png" id="5_jj5t1"]
 [ext_resource type="Texture2D" uid="uid://dg1liesgjv3ks" path="res://addons/goutte.animated_shape_2d/editor/icons/shift_right.png" id="6_66ia2"]
 
-[node name="ShapeFramesBottomPanelControl" type="Control" unique_id=286943333]
+[node name="ShapeFramesBottomPanelControl" type="Control" unique_id=286943333 node_paths=PackedStringArray("zoom_less_button", "zoom_reset_button", "zoom_more_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,6 +16,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5xwm0")
+zoom_less_button = NodePath("HSplitContainer/MarginContainer/ActionContainer/ZoomLessButton")
+zoom_reset_button = NodePath("HSplitContainer/MarginContainer/ActionContainer/ZoomResetButton")
+zoom_more_button = NodePath("HSplitContainer/MarginContainer/ActionContainer/ZoomMoreButton")
 
 [node name="LinkedFramesFeedback" type="Node" parent="." unique_id=1548087671 node_paths=PackedStringArray("editor")]
 script = ExtResource("2_njk1o")
@@ -117,9 +120,6 @@ size_flags_vertical = 3
 [connection signal="frame_changed" from="." to="LinkedFramesFeedback" method="_on_shape_frames_bottom_panel_control_frame_changed"]
 [connection signal="frame_selected" from="." to="LinkedFramesFeedback" method="_on_shape_frames_bottom_panel_control_frame_selected"]
 [connection signal="item_selected" from="HSplitContainer/AnimationNamesItemList" to="." method="_on_animation_names_item_list_item_selected"]
-[connection signal="pressed" from="HSplitContainer/MarginContainer/ActionContainer/ZoomLessButton" to="." method="_on_zoom_less_button_pressed"]
-[connection signal="pressed" from="HSplitContainer/MarginContainer/ActionContainer/ZoomResetButton" to="." method="_on_zoom_reset_button_pressed"]
-[connection signal="pressed" from="HSplitContainer/MarginContainer/ActionContainer/ZoomMoreButton" to="." method="_on_zoom_more_button_pressed"]
 [connection signal="color_changed" from="HSplitContainer/MarginContainer/ActionContainer/BackgroundColorPicker" to="." method="_on_background_color_picker_color_changed"]
 [connection signal="pressed" from="HSplitContainer/MarginContainer/ActionContainer/ShiftLeftButton" to="." method="_on_shift_left_button_pressed"]
 [connection signal="pressed" from="HSplitContainer/MarginContainer/ActionContainer/ShiftRightButton" to="." method="_on_shift_right_button_pressed"]

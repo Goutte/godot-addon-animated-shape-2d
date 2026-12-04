@@ -1,7 +1,6 @@
 @tool
 extends Control
-class_name ShapeFramesBottomPanelControl
-#class_name ShapeFramesEditor
+class_name ShapeFramesEditor
 
 ## Bottom panel for the Editor, shown along with Output, Debugger, etc.
 ## Dedicated to editing a single AnimatedShape2D.
@@ -14,8 +13,14 @@ const MIN_ZOOM_LEVEL := 1.0
 ## This maximum is arbitrary and I'm not convinced of its usefulness.
 const MAX_ZOOM_LEVEL := 16.0
 
-@onready var animation_names_item_list: ItemList = %AnimationNamesItemList
-@onready var frames_container := %FramesContainer
+@onready var animation_names_item_list: ItemList = %AnimationNamesItemList as ItemList
+@onready var frames_container: Control = %FramesContainer as Control
+
+@export_group("Nodes")
+
+@export var zoom_less_button: Button
+@export var zoom_reset_button: Button
+@export var zoom_more_button: Button
 
 ## The thing we are previewing and editing.
 var animated_shape: AnimatedShape2D
@@ -46,10 +51,36 @@ signal frame_deselected(animation_name: String, frame_index: int)
 signal frame_changed(animation_name: String, frame_index: int)
 
 
+func _enter_tree():
+	connect_zoom_buttons()
+
+
+func _exit_tree():
+	disconnect_zoom_buttons()
+
+
 func configure(
 	editor_plugin: EditorPlugin,
 ):
 	self.editor_plugin = editor_plugin
+
+
+func connect_zoom_buttons():
+	zoom_less_button.pressed.connect(_on_zoom_less_button_pressed)
+	zoom_reset_button.pressed.connect(_on_zoom_reset_button_pressed)
+	zoom_more_button.pressed.connect(_on_zoom_more_button_pressed)
+
+
+func disconnect_zoom_buttons():
+	zoom_less_button.pressed.disconnect(_on_zoom_less_button_pressed)
+	zoom_reset_button.pressed.disconnect(_on_zoom_reset_button_pressed)
+	zoom_more_button.pressed.disconnect(_on_zoom_more_button_pressed)
+
+
+func update_zoom_buttons():
+	zoom_less_button.disabled = (self.zoom_level == MIN_ZOOM_LEVEL)
+	zoom_reset_button.disabled = (self.zoom_level == 1)
+	zoom_more_button.disabled = (self.zoom_level == MAX_ZOOM_LEVEL)
 
 
 func clear():
@@ -81,10 +112,9 @@ func rebuild_gui(
 	if (self.animated_shape == for_animated_shape) and not force:
 		return
 	
-	#print("Rebuilding GUI (force=%s)" % [force])
-	#set_panel_height.call_deferred(250)
-	
 	clear()
+	update_zoom_buttons()
+	
 	self.animated_shape = for_animated_shape
 	
 	if not self.animated_shape.configuration_changed.is_connected(on_animated_shape_configuration_changed):
@@ -156,12 +186,8 @@ func rebuild_animation_names_item_list(
 func rebuild_view_of_animation(animation_name: String):
 	clear_shape_frames()
 	
-	# Wait until all the cleared old nodes are actually removed from the tree.
-	# It's useful especially when updating previews with use_previous_as_fallback
-	# because we rely on the index of each frame editor to find the previous one.
-	# But: it creates a flicker when it updates, and that's annoying
-	#await get_tree().process_frame
-	#await get_tree().process_frame
+	# NOTE: since we use queue_free() when clearing above,
+	#       at this point the stale nodes are still lingering in the tree.
 	
 	self.currently_selected_animation_name = animation_name
 	
@@ -200,6 +226,7 @@ func set_zoom_level(new_zoom_level: float):
 	if new_zoom_level == zoom_level:
 		return
 	zoom_level = new_zoom_level
+	update_zoom_buttons()
 	rebuild_view_of_selected_animation()
 
 
@@ -311,7 +338,7 @@ func _on_animation_names_item_list_item_selected(index: int):
 
 func _on_zoom_less_button_pressed():
 	var new_zoom_level := self.zoom_level - 1.0
-	# Note: current zoom logic in TextureRect won't allow going below 1
+	# NOTE: current zoom logic in TextureRect won't allow going below 1
 	#if self.zoom_level <= 1.0:
 		#new_zoom_level = self.zoom_level * 0.5
 	#new_zoom_level = max(0.125, new_zoom_level)

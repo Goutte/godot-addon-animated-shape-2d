@@ -2,7 +2,7 @@
 extends Node
 
 
-@export var editor: ShapeFramesBottomPanelControl
+@export var editor: ShapeFramesEditor
 
 
 func update_for(animation_name: StringName, frame_index: int):
