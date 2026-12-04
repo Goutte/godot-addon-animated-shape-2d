@@ -30,6 +30,7 @@ var zoom_level := 1.0
 var background_color := Color.WEB_GRAY
 
 var undo_redo: EditorUndoRedoManager
+var history_frames: ShapeFrames2D
 
 
 signal frame_selected
@@ -63,12 +64,19 @@ func set_background_color(new_background_color: Color):
 
 func _enter_tree():
 	connect_to_animated_shape()
+	if self.animated_shape != null:
+		history_frames = self.animated_shape.shape_frames
+		if history_frames != null:
+			history_frames.editor_frame_replaced.connect(on_editor_frame_replaced)
 	connect_to_shape_frame()
 	add_tracker_to_collision_shape()
 	#print("SFE %s %d at index %d" % [self.animation_name, self.frame_index, get_index()])
 
 
 func _exit_tree():
+	if history_frames != null:
+		history_frames.editor_frame_replaced.disconnect(on_editor_frame_replaced)
+		history_frames = null
 	remove_tracker_from_collision_shape()
 	disconnect_from_shape_frame()
 	disconnect_from_animated_shape()
@@ -578,6 +586,18 @@ func update_from_preview_shape():
 func emit_changed():
 	self.changed.emit()
 
+func on_editor_frame_replaced(
+	animation: StringName, index: int, previous: ShapeFrame2D,
+) -> void:
+	if animation != StringName(self.animation_name) or index != self.frame_index:
+		return
+	if previous != null and previous.changed.is_connected(on_shape_frame_changed):
+		previous.changed.disconnect(on_shape_frame_changed)
+	connect_to_shape_frame()
+	update()
+	emit_changed()
+
+
 func on_shape_frame_changed():
 	update()
 	emit_changed()
@@ -604,8 +624,6 @@ func _on_create_button_pressed():
 	if shape_frame != null:
 		return
 	
-	# We could also use the UndoRedo here, but…  Hassle > Gain
-	
 	shape_frame = ShapeFrame2D.new()
 	shape_frame.disabled = self.animated_shape.collision_shape.disabled
 	shape_frame.position = self.animated_shape.collision_shape.position
@@ -614,14 +632,22 @@ func _on_create_button_pressed():
 		shape_frame.shape = self.animated_shape.collision_shape.shape.duplicate(true)
 	else:
 		shape_frame.shape = RectangleShape2D.new()
-	self.animated_shape.shape_frames.set_shape_frame(
-		self.animation_name, self.frame_index, shape_frame,
-	)
-	
-	update()
-	connect_to_shape_frame()
+	if self.undo_redo != null:
+		# The animation panel can rebuild and free this control before undo.
+		var frames := self.animated_shape.shape_frames
+		self.undo_redo.create_action(
+			tr("Create Shape Frame"), UndoRedo.MERGE_DISABLE, self.animated_shape,
+		)
+		self.undo_redo.add_do_method(
+			frames, &"replace_editor_frame", self.animation_name, self.frame_index, shape_frame,
+		)
+		self.undo_redo.add_undo_method(
+			frames, &"replace_editor_frame", self.animation_name, self.frame_index, null,
+		)
+		self.undo_redo.commit_action()
+	else:
+		set_shape_frame(shape_frame)
 	inspect_shape_frame()
-	emit_changed()
 
 
 func _on_edit_button_pressed():
