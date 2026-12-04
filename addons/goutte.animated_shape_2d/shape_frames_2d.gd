@@ -26,6 +26,23 @@ const MAXIMUM_FRAMES_AMOUNT := 666
 ## [/code]
 @export var data := Dictionary()
 
+## Emitted by editor history when a frame is replaced or removed.
+signal editor_frame_replaced(
+	animation_name: StringName, frame: int, previous: ShapeFrame2D,
+)
+
+
+## Applies an editor history change on the resource, not on a transient frame control.
+func replace_editor_frame(
+	animation_name: StringName, frame: int, shape_frame: ShapeFrame2D,
+) -> void:
+	var previous := get_shape_frame(animation_name, frame)
+	if shape_frame == null:
+		remove_shape_frame(animation_name, frame)
+	else:
+		set_shape_frame(animation_name, frame, shape_frame)
+	editor_frame_replaced.emit(animation_name, frame, previous)
+
 
 ## Returns the shape frame data for the provided animation and frame.
 ## This should return null if no data was found.
