@@ -22,6 +22,9 @@ const MAX_ZOOM_LEVEL := 16.0
 @export var zoom_reset_button: Button
 @export var zoom_more_button: Button
 
+@export var shift_left_button: Button
+@export var shift_right_button: Button
+
 ## The thing we are previewing and editing.
 var animated_shape: AnimatedShape2D
 
@@ -53,10 +56,12 @@ signal frame_changed(animation_name: String, frame_index: int)
 
 func _enter_tree():
 	connect_zoom_buttons()
+	connect_shift_buttons()
 
 
 func _exit_tree():
 	disconnect_zoom_buttons()
+	disconnect_shift_buttons()
 
 
 func configure(
@@ -83,6 +88,20 @@ func update_zoom_buttons():
 	zoom_more_button.disabled = (self.zoom_level == MAX_ZOOM_LEVEL)
 
 
+func connect_shift_buttons():
+	shift_left_button.pressed.connect(_on_shift_left_button_pressed)
+	shift_right_button.pressed.connect(_on_shift_right_button_pressed)
+
+
+func disconnect_shift_buttons():
+	shift_left_button.pressed.disconnect(_on_shift_left_button_pressed)
+	shift_right_button.pressed.disconnect(_on_shift_right_button_pressed)
+
+
+#func update_shift_buttons():
+	#shift_left_button.disabled = …
+
+
 func clear():
 	if self.animated_shape:
 		if self.animated_shape.configuration_changed.is_connected(
@@ -101,6 +120,7 @@ func clear_shape_frames():
 	# We iterate the container node and not the frames_list to also remove the
 	# initial label helpers that appear when the AnimatedShape2D lacks config.
 	for child in self.frames_container.get_children():
+		self.frames_container.remove_child(child)
 		child.queue_free()
 	self.frames_list.clear()
 
@@ -188,6 +208,7 @@ func rebuild_view_of_animation(animation_name: String):
 	
 	# NOTE: since we use queue_free() when clearing above,
 	#       at this point the stale nodes are still lingering in the tree.
+	# EDIT: now we're also removing the stale nodes from the tree
 	
 	self.currently_selected_animation_name = animation_name
 	
@@ -306,15 +327,15 @@ func on_frame_selected(animation_name: String, frame_index: int):
 		animation_name, frame_index,
 	)
 	if shape_frame != null:
-		%ShiftLeftButton.disabled = false
-		%ShiftRightButton.disabled = false
+		shift_left_button.disabled = false
+		shift_right_button.disabled = false
 
 
 func on_frame_deselected(animation_name: String, frame_index: int):
 	frame_deselected.emit(animation_name, frame_index)
 	# Below could be a subscriber to the above signal?
-	%ShiftLeftButton.disabled = true
-	%ShiftRightButton.disabled = true
+	shift_left_button.disabled = true
+	shift_right_button.disabled = true
 
 
 func on_frame_changed(animation_name: String, frame_index: int):
@@ -322,7 +343,7 @@ func on_frame_changed(animation_name: String, frame_index: int):
 
 
 ## Updates the bottom panel as the user fills the required properties.
-## This listener is only connected when something is missing.
+## This listener is only connected when a dependency of AnimatedShape2D is unset.
 func on_change_do_reload(_property: String):
 	var inspector := EditorInterface.get_inspector()
 	if not (inspector.get_edited_object() is AnimatedShape2D):

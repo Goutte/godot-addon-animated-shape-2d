@@ -9,7 +9,7 @@ extends EditorPlugin
 # - A GUI for editing a ShapeFrame2D, similar to the SpriteFrames GUI.
 #
 
-const SHAPE_FRAMES_EDITOR_SCENE := preload("./editor/shape_frames_bottom_panel_control.tscn")
+const SHAPE_FRAMES_EDITOR_SCENE := preload("./editor/shape_frames_editor.tscn")
 
 var shape_frames_editor: Control
 var shape_frames_dock: EditorDock

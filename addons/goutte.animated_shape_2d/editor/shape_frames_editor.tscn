@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://fh5kcvadxlh3"]
 
-[ext_resource type="Script" uid="uid://rwv8yvw4k71o" path="res://addons/goutte.animated_shape_2d/editor/shape_frames_bottom_panel_control.gd" id="1_5xwm0"]
+[ext_resource type="Script" uid="uid://rwv8yvw4k71o" path="res://addons/goutte.animated_shape_2d/editor/shape_frames_editor.gd" id="1_5xwm0"]
 [ext_resource type="Script" uid="uid://d202tdkxiflqi" path="res://addons/goutte.animated_shape_2d/editor/linked_frames_feedback.gd" id="2_njk1o"]
 [ext_resource type="Texture2D" uid="uid://b8s38qd2cdcvw" path="res://addons/goutte.animated_shape_2d/editor/icons/zoom_less.png" id="2_rtykk"]
 [ext_resource type="Texture2D" uid="uid://b675isabcie70" path="res://addons/goutte.animated_shape_2d/editor/icons/zoom_more.png" id="3_2217o"]
@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://ceaadrpnponrv" path="res://addons/goutte.animated_shape_2d/editor/icons/shift_left.png" id="5_jj5t1"]
 [ext_resource type="Texture2D" uid="uid://dg1liesgjv3ks" path="res://addons/goutte.animated_shape_2d/editor/icons/shift_right.png" id="6_66ia2"]
 
-[node name="ShapeFramesBottomPanelControl" type="Control" unique_id=286943333 node_paths=PackedStringArray("zoom_less_button", "zoom_reset_button", "zoom_more_button")]
+[node name="ShapeFramesBottomPanelControl" type="Control" unique_id=286943333 node_paths=PackedStringArray("zoom_less_button", "zoom_reset_button", "zoom_more_button", "shift_left_button", "shift_right_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,6 +19,8 @@ script = ExtResource("1_5xwm0")
 zoom_less_button = NodePath("HSplitContainer/MarginContainer/ActionContainer/ZoomLessButton")
 zoom_reset_button = NodePath("HSplitContainer/MarginContainer/ActionContainer/ZoomResetButton")
 zoom_more_button = NodePath("HSplitContainer/MarginContainer/ActionContainer/ZoomMoreButton")
+shift_left_button = NodePath("HSplitContainer/MarginContainer/ActionContainer/ShiftLeftButton")
+shift_right_button = NodePath("HSplitContainer/MarginContainer/ActionContainer/ShiftRightButton")
 
 [node name="LinkedFramesFeedback" type="Node" parent="." unique_id=1548087671 node_paths=PackedStringArray("editor")]
 script = ExtResource("2_njk1o")
@@ -121,5 +123,3 @@ size_flags_vertical = 3
 [connection signal="frame_selected" from="." to="LinkedFramesFeedback" method="_on_shape_frames_bottom_panel_control_frame_selected"]
 [connection signal="item_selected" from="HSplitContainer/AnimationNamesItemList" to="." method="_on_animation_names_item_list_item_selected"]
 [connection signal="color_changed" from="HSplitContainer/MarginContainer/ActionContainer/BackgroundColorPicker" to="." method="_on_background_color_picker_color_changed"]
-[connection signal="pressed" from="HSplitContainer/MarginContainer/ActionContainer/ShiftLeftButton" to="." method="_on_shift_left_button_pressed"]
-[connection signal="pressed" from="HSplitContainer/MarginContainer/ActionContainer/ShiftRightButton" to="." method="_on_shift_right_button_pressed"]

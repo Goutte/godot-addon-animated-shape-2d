@@ -8,6 +8,14 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kp7sn"]
 size = Vector2(34, 24)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8jdbi"]
+size = Vector2(33, 24)
+
+[sub_resource type="Resource" id="Resource_swo26"]
+script = ExtResource("3_gkf8d")
+position = Vector2(27.5, -9)
+shape = SubResource("RectangleShape2D_8jdbi")
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gkf8d"]
 size = Vector2(34, 24)
 
@@ -27,6 +35,7 @@ shape = SubResource("RectangleShape2D_swo26")
 [sub_resource type="Resource" id="Resource_h462g"]
 script = ExtResource("3_cpy4u")
 data = {
+&"air_slash": [null, null, null, SubResource("Resource_swo26"), SubResource("Resource_swo26"), SubResource("Resource_swo26"), SubResource("Resource_swo26")],
 &"idle": [null, null, null, null, null],
 &"slash": [null, null, null, SubResource("Resource_qrhn3"), SubResource("Resource_qrhn3"), SubResource("Resource_qrhn3"), SubResource("Resource_qrhn3")],
 &"slash_combo": [null, null, null, SubResource("Resource_ypw5u"), SubResource("Resource_ypw5u"), SubResource("Resource_ypw5u"), SubResource("Resource_ypw5u")]
@@ -41,6 +50,7 @@ texture_filter = 1
 position = Vector2(0, -32)
 sprite_frames = ExtResource("1_gkf8d")
 animation = &"idle"
+metadata/_edit_lock_ = true
 
 [node name="HitboxShape2D" type="CollisionShape2D" parent="." unique_id=894463024]
 visible = false
@@ -49,6 +59,7 @@ shape = SubResource("RectangleShape2D_kp7sn")
 debug_color = Color(0.96862745, 0.15294118, 0.105882354, 0.41960785)
 
 [node name="AnimatedShape2D" type="Node" parent="HitboxShape2D" unique_id=608798986 node_paths=PackedStringArray("animated_sprite", "collision_shape")]
+editor_description = "This demo is incomplete ; the goel could be to show all hitboxes, hurtboxes and solidboxes of the whole moveset"
 script = ExtResource("2_h462g")
 animated_sprite = NodePath("../../Body")
 collision_shape = NodePath("..")
