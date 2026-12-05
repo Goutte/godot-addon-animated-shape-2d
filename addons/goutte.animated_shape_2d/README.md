@@ -33,7 +33,7 @@ Install
 -------
 
 The installation is as usual, through the `Assets Library` within Godot, look for [_AnimatedShape2D_](https://godotengine.org/asset-library/asset/2484).
-You can also simply copy the files of this project into yours, it should work.
+You can also simply copy the files in `addons/` of this project into yours, it should work.
 
 Then, enable the plugin in `Scene > Project Settings > Plugins`.
 
@@ -62,9 +62,7 @@ It listens to the `AnimatedSprite2D` frame|animation changes, and updates its ta
 _That's it._
 
 
-
 -----
 
 > 🦊 _Feedback and contributions are welcome!_
 > https://github.com/Goutte/godot-addon-animated-shape-2d
-

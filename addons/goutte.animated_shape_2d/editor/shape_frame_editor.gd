@@ -690,11 +690,11 @@ func _on_paste_button_pressed():
 	
 	if self.undo_redo != null:
 		self.undo_redo.create_action(
-			tr("Paste Shape Frame"), UndoRedo.MERGE_DISABLE, self,
+			tr(&"Paste Shape Frame"), UndoRedo.MERGE_DISABLE, self,
 		)
-		self.undo_redo.add_do_method(
-			self, &"disconnect_from_shape_frame",
-		)
+		#self.undo_redo.add_do_method(
+			#self, &"disconnect_from_shape_frame",
+		#)
 		self.undo_redo.add_do_method(
 			self, &"set_shape_frame",
 			pasted_shape_frame,
@@ -711,9 +711,9 @@ func _on_paste_button_pressed():
 		#self.undo_redo.add_do_method(
 			#self, &"emit_changed",
 		#)
-		self.undo_redo.add_undo_method(
-			self, &"disconnect_from_shape_frame",
-		)
+		#self.undo_redo.add_undo_method(
+			#self, &"disconnect_from_shape_frame",
+		#)
 		self.undo_redo.add_undo_method(
 			self, &"set_shape_frame",
 			previous_shape_frame,
@@ -733,13 +733,13 @@ func _on_paste_button_pressed():
 		self.undo_redo.commit_action()
 	else:
 		# Same as above, without the UndoRedo shenanigans.
-		disconnect_from_shape_frame()
+		#disconnect_from_shape_frame()
 		self.animated_shape.shape_frames.set_shape_frame(
 			self.animation_name, self.frame_index, pasted_shape_frame,
 		)
-		connect_to_shape_frame()
-		update()
-		emit_changed()
+		#connect_to_shape_frame()
+		#update()
+		#emit_changed()
 
 
 func _on_delete_button_pressed():
@@ -749,7 +749,7 @@ func _on_delete_button_pressed():
 	
 	if self.undo_redo != null:
 		self.undo_redo.create_action(
-			tr("Delete Shape Frame"), UndoRedo.MERGE_DISABLE, self,
+			tr(&"Delete Shape Frame"), UndoRedo.MERGE_DISABLE, self,
 		)
 		self.undo_redo.add_do_method(
 			self, &"disconnect_from_shape_frame",
@@ -785,7 +785,7 @@ func _on_delete_button_pressed():
 		self.undo_redo.commit_action()
 	else:
 		# Same as above, but without the UndoRedo shenanigans
-		disconnect_from_shape_frame()
+		#disconnect_from_shape_frame()
 		remove_shape_frame()
-		update()
-		emit_changed()
+		#update()
+		#emit_changed()

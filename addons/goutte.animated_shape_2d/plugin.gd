@@ -21,7 +21,7 @@ func _enter_tree():
 	self.shape_frames_editor.configure(self)
 	
 	self.shape_frames_dock = EditorDock.new()
-	self.shape_frames_dock.title = tr("ShapeFrames")
+	self.shape_frames_dock.title = tr(&"ShapeFrames")
 	self.shape_frames_dock.default_slot = EditorDock.DOCK_SLOT_BOTTOM
 	self.shape_frames_dock.add_child(self.shape_frames_editor)
 	add_dock(self.shape_frames_dock)

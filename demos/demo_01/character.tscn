@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dwfqfcls884qg" path="res://addons/goutte.animated_shape_2d/animated_shape_2d.gd" id="2_h462g"]
 [ext_resource type="Script" uid="uid://dhd0ncuqcbifq" path="res://addons/goutte.animated_shape_2d/shape_frames_2d.gd" id="3_cpy4u"]
 [ext_resource type="Script" uid="uid://cvp2iaj47pldb" path="res://addons/goutte.animated_shape_2d/shape_frame_2d.gd" id="3_gkf8d"]
+[ext_resource type="Resource" uid="uid://offhf42ule0u" path="res://demos/demo_01/shapes/noir_hurtbox_shape_frames.tres" id="5_8jdbi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kp7sn"]
 size = Vector2(34, 24)
@@ -42,12 +43,15 @@ data = {
 }
 metadata/_custom_type_script = "uid://dhd0ncuqcbifq"
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_14pf6"]
+size = Vector2(11, 29)
+
 [node name="Character" type="CharacterBody2D" unique_id=2139896357]
 metadata/_edit_lock_ = true
 
 [node name="Body" type="AnimatedSprite2D" parent="." unique_id=128614294]
 texture_filter = 1
-position = Vector2(0, -32)
+position = Vector2(0, -31)
 sprite_frames = ExtResource("1_gkf8d")
 animation = &"idle"
 metadata/_edit_lock_ = true
@@ -65,4 +69,17 @@ animated_sprite = NodePath("../../Body")
 collision_shape = NodePath("..")
 shape_frames = SubResource("Resource_h462g")
 use_initial_as_fallback = false
+metadata/_custom_type_script = "uid://dwfqfcls884qg"
+
+[node name="HurtboxShape2D" type="CollisionShape2D" parent="." unique_id=1356160382]
+visible = false
+position = Vector2(0.5, -17.5)
+shape = SubResource("RectangleShape2D_14pf6")
+debug_color = Color(0.15169975, 0.6330557, 0.36910814, 0.41960785)
+
+[node name="AnimatedShape2D" type="Node" parent="HurtboxShape2D" unique_id=1741494186 node_paths=PackedStringArray("animated_sprite", "collision_shape")]
+script = ExtResource("2_h462g")
+animated_sprite = NodePath("../../Body")
+collision_shape = NodePath("..")
+shape_frames = ExtResource("5_8jdbi")
 metadata/_custom_type_script = "uid://dwfqfcls884qg"

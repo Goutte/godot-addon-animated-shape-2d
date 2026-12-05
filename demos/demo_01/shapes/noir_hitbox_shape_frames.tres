@@ -1,0 +1,460 @@
+[gd_resource type="Resource" script_class="ShapeFrames2D" load_steps=105 format=3 uid="uid://crpystn1opsph"]
+
+[ext_resource type="Script" uid="uid://bwv8yngixrv30" path="res://addons/goutte.animated_shape_2d/shape_frame_2d.gd" id="1_jsv5q"]
+[ext_resource type="Script" uid="uid://0ufjo4wgqy2p" path="res://addons/goutte.animated_shape_2d/shape_frames_2d.gd" id="2_gn3aa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s341p"]
+resource_local_to_scene = true
+size = Vector2(14, 14)
+
+[sub_resource type="Resource" id="Resource_bs8q6"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_s341p")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sq1gy"]
+resource_local_to_scene = true
+size = Vector2(14, 14)
+
+[sub_resource type="Resource" id="Resource_pfxkh"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_sq1gy")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ttxkc"]
+resource_local_to_scene = true
+size = Vector2(14, 14)
+
+[sub_resource type="Resource" id="Resource_3iifr"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_ttxkc")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6eet8"]
+resource_local_to_scene = true
+size = Vector2(14, 14)
+
+[sub_resource type="Resource" id="Resource_e3s4l"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_6eet8")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hunl7"]
+size = Vector2(15, 29)
+
+[sub_resource type="Resource" id="Resource_jhkak"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0.5, -14.5)
+shape = SubResource("RectangleShape2D_hunl7")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0coed"]
+size = Vector2(15, 25)
+
+[sub_resource type="Resource" id="Resource_j5dbe"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0.5, -12.5)
+shape = SubResource("RectangleShape2D_0coed")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ggh2v"]
+size = Vector2(15, 18)
+
+[sub_resource type="Resource" id="Resource_1wpro"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0.5, -9)
+shape = SubResource("RectangleShape2D_ggh2v")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v3i8n"]
+size = Vector2(14, 14)
+
+[sub_resource type="Resource" id="Resource_lr73h"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_v3i8n")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6i5kr"]
+size = Vector2(12, 12)
+
+[sub_resource type="Resource" id="Resource_kxgfp"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_6i5kr")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ta0iy"]
+size = Vector2(12, 12)
+
+[sub_resource type="Resource" id="Resource_gj45p"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_ta0iy")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kcmpu"]
+size = Vector2(14, 14)
+
+[sub_resource type="Resource" id="Resource_spad7"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_kcmpu")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mjket"]
+size = Vector2(14, 14)
+
+[sub_resource type="Resource" id="Resource_8ealu"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_mjket")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_poa2j"]
+size = Vector2(14, 17)
+
+[sub_resource type="Resource" id="Resource_7gpcs"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -8.5)
+shape = SubResource("RectangleShape2D_poa2j")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8uddt"]
+size = Vector2(14, 24)
+
+[sub_resource type="Resource" id="Resource_xovef"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_8uddt")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bgkqo"]
+size = Vector2(14, 28)
+
+[sub_resource type="Resource" id="Resource_agacb"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_bgkqo")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_35pvy"]
+size = Vector2(14, 14)
+
+[sub_resource type="Resource" id="Resource_7ejyf"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_35pvy")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h6wlk"]
+size = Vector2(14, 14)
+
+[sub_resource type="Resource" id="Resource_4ss7g"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_h6wlk")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bqe4g"]
+size = Vector2(14, 29)
+
+[sub_resource type="Resource" id="Resource_ul35o"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -14.5)
+shape = SubResource("RectangleShape2D_bqe4g")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xsvy0"]
+size = Vector2(14, 25)
+
+[sub_resource type="Resource" id="Resource_j8wb7"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -12.5)
+shape = SubResource("RectangleShape2D_xsvy0")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf1s3"]
+size = Vector2(14, 18)
+
+[sub_resource type="Resource" id="Resource_lbcpl"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_yf1s3")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d6wcl"]
+size = Vector2(14, 14)
+
+[sub_resource type="Resource" id="Resource_y6wm0"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_d6wcl")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r5snk"]
+size = Vector2(14, 14)
+
+[sub_resource type="Resource" id="Resource_yl630"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_r5snk")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dn4pg"]
+size = Vector2(14, 14)
+
+[sub_resource type="Resource" id="Resource_1h5e6"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_dn4pg")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_se074"]
+size = Vector2(14, 18)
+
+[sub_resource type="Resource" id="Resource_gnty2"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_se074")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ligl"]
+size = Vector2(14, 25)
+
+[sub_resource type="Resource" id="Resource_5qcea"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -12.5)
+shape = SubResource("RectangleShape2D_1ligl")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_af1c1"]
+size = Vector2(14, 29)
+
+[sub_resource type="Resource" id="Resource_mg8ox"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -14.5)
+shape = SubResource("RectangleShape2D_af1c1")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jrtcr"]
+size = Vector2(14, 31)
+
+[sub_resource type="Resource" id="Resource_6flal"]
+script = ExtResource("1_jsv5q")
+position = Vector2(1, -15.5)
+shape = SubResource("RectangleShape2D_jrtcr")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_68ytb"]
+size = Vector2(14, 31)
+
+[sub_resource type="Resource" id="Resource_vdat5"]
+script = ExtResource("1_jsv5q")
+position = Vector2(1, -15.5)
+shape = SubResource("RectangleShape2D_68ytb")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y5ti0"]
+size = Vector2(14, 31)
+
+[sub_resource type="Resource" id="Resource_0dfe3"]
+script = ExtResource("1_jsv5q")
+position = Vector2(1, -15.5)
+shape = SubResource("RectangleShape2D_y5ti0")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m6syg"]
+size = Vector2(14, 31)
+
+[sub_resource type="Resource" id="Resource_v8ood"]
+script = ExtResource("1_jsv5q")
+position = Vector2(1, -15.5)
+shape = SubResource("RectangleShape2D_m6syg")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xm75g"]
+size = Vector2(14, 31)
+
+[sub_resource type="Resource" id="Resource_nnor0"]
+script = ExtResource("1_jsv5q")
+position = Vector2(1, -15.5)
+shape = SubResource("RectangleShape2D_xm75g")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xroyy"]
+size = Vector2(14, 31)
+
+[sub_resource type="Resource" id="Resource_8j0o7"]
+script = ExtResource("1_jsv5q")
+position = Vector2(1, -15.5)
+shape = SubResource("RectangleShape2D_xroyy")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cdrif"]
+size = Vector2(14, 31)
+
+[sub_resource type="Resource" id="Resource_t7u47"]
+script = ExtResource("1_jsv5q")
+position = Vector2(1, -15.5)
+shape = SubResource("RectangleShape2D_cdrif")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a7o8b"]
+resource_local_to_scene = true
+size = Vector2(36, 31)
+
+[sub_resource type="Resource" id="Resource_h36e4"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_a7o8b")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t1c2r"]
+resource_local_to_scene = true
+size = Vector2(14, 28)
+
+[sub_resource type="Resource" id="Resource_o70xp"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -1.75)
+shape = SubResource("RectangleShape2D_t1c2r")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yk4cl"]
+resource_local_to_scene = true
+size = Vector2(14, 28)
+
+[sub_resource type="Resource" id="Resource_s2bvk"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_yk4cl")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bjsyu"]
+resource_local_to_scene = true
+size = Vector2(14, 20)
+
+[sub_resource type="Resource" id="Resource_nk6gb"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_bjsyu")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wp4r7"]
+resource_local_to_scene = true
+size = Vector2(14, 14)
+
+[sub_resource type="Resource" id="Resource_gwsp2"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_wp4r7")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7323y"]
+resource_local_to_scene = true
+size = Vector2(14, 16)
+
+[sub_resource type="Resource" id="Resource_dvq2r"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_7323y")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l6123"]
+resource_local_to_scene = true
+size = Vector2(14, 21)
+
+[sub_resource type="Resource" id="Resource_gdtfy"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7.5)
+shape = SubResource("RectangleShape2D_l6123")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_reuwd"]
+resource_local_to_scene = true
+size = Vector2(14, 28)
+
+[sub_resource type="Resource" id="Resource_0jn4q"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_reuwd")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_76ew1"]
+resource_local_to_scene = true
+size = Vector2(24, 31)
+
+[sub_resource type="Resource" id="Resource_0yj8u"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_76ew1")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_62sqj"]
+resource_local_to_scene = true
+size = Vector2(36, 31)
+
+[sub_resource type="Resource" id="Resource_tu30l"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_62sqj")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sqnrh"]
+resource_local_to_scene = true
+size = Vector2(14, 31)
+
+[sub_resource type="Resource" id="Resource_g1lie"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_sqnrh")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7l4k2"]
+resource_local_to_scene = true
+size = Vector2(14, 31)
+
+[sub_resource type="Resource" id="Resource_n4ufd"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_7l4k2")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1do5o"]
+resource_local_to_scene = true
+size = Vector2(14, 14)
+
+[sub_resource type="Resource" id="Resource_pwm16"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_1do5o")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xi7xc"]
+resource_local_to_scene = true
+size = Vector2(14, 14)
+
+[sub_resource type="Resource" id="Resource_tceq6"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_xi7xc")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sdeby"]
+resource_local_to_scene = true
+size = Vector2(14, 14)
+
+[sub_resource type="Resource" id="Resource_6ty0o"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_sdeby")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mutwh"]
+resource_local_to_scene = true
+size = Vector2(14, 31)
+
+[sub_resource type="Resource" id="Resource_fd4jc"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -9.5)
+shape = SubResource("RectangleShape2D_mutwh")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wye2q"]
+resource_local_to_scene = true
+size = Vector2(14, 31)
+
+[sub_resource type="Resource" id="Resource_ocbj4"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -12.5)
+shape = SubResource("RectangleShape2D_wye2q")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kjph8"]
+resource_local_to_scene = true
+size = Vector2(14, 31)
+
+[sub_resource type="Resource" id="Resource_mlpmx"]
+script = ExtResource("1_jsv5q")
+position = Vector2(0, -15.5)
+shape = SubResource("RectangleShape2D_kjph8")
+
+[resource]
+script = ExtResource("2_gn3aa")
+data = {
+"air_slash": [SubResource("Resource_bs8q6"), SubResource("Resource_bs8q6"), SubResource("Resource_bs8q6"), SubResource("Resource_bs8q6"), SubResource("Resource_bs8q6"), SubResource("Resource_bs8q6"), SubResource("Resource_bs8q6"), SubResource("Resource_bs8q6"), SubResource("Resource_bs8q6"), SubResource("Resource_bs8q6"), SubResource("Resource_bs8q6"), SubResource("Resource_bs8q6"), SubResource("Resource_bs8q6")],
+"air_slash_down": [SubResource("Resource_pfxkh"), SubResource("Resource_pfxkh"), SubResource("Resource_pfxkh"), SubResource("Resource_pfxkh"), SubResource("Resource_pfxkh"), SubResource("Resource_pfxkh"), SubResource("Resource_pfxkh"), SubResource("Resource_pfxkh"), SubResource("Resource_pfxkh"), SubResource("Resource_pfxkh"), SubResource("Resource_pfxkh"), SubResource("Resource_pfxkh"), SubResource("Resource_pfxkh")],
+"air_slash_up": [SubResource("Resource_3iifr"), SubResource("Resource_3iifr"), SubResource("Resource_3iifr"), SubResource("Resource_3iifr"), SubResource("Resource_3iifr"), SubResource("Resource_3iifr"), SubResource("Resource_3iifr"), SubResource("Resource_3iifr"), SubResource("Resource_3iifr"), SubResource("Resource_3iifr"), SubResource("Resource_3iifr"), SubResource("Resource_3iifr"), SubResource("Resource_3iifr")],
+"die": [SubResource("Resource_e3s4l"), SubResource("Resource_e3s4l"), SubResource("Resource_e3s4l"), SubResource("Resource_e3s4l"), SubResource("Resource_e3s4l"), SubResource("Resource_e3s4l"), SubResource("Resource_e3s4l"), SubResource("Resource_e3s4l"), SubResource("Resource_e3s4l")],
+"idle": [null, null, null, null, null],
+"idle_front": [null, null, null, null, null],
+"jump_ascent": [SubResource("Resource_jhkak"), SubResource("Resource_j5dbe"), SubResource("Resource_1wpro"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h")],
+"jump_descent": [SubResource("Resource_kxgfp"), SubResource("Resource_kxgfp"), SubResource("Resource_gj45p"), SubResource("Resource_gj45p"), SubResource("Resource_gj45p"), SubResource("Resource_gj45p"), SubResource("Resource_gj45p"), SubResource("Resource_gj45p")],
+"jump_flight": [SubResource("Resource_spad7"), SubResource("Resource_spad7"), SubResource("Resource_spad7"), SubResource("Resource_spad7"), SubResource("Resource_spad7"), SubResource("Resource_spad7"), SubResource("Resource_spad7"), SubResource("Resource_spad7")],
+"landing": [SubResource("Resource_8ealu"), SubResource("Resource_8ealu"), SubResource("Resource_8ealu"), SubResource("Resource_8ealu"), SubResource("Resource_8ealu"), SubResource("Resource_7gpcs"), SubResource("Resource_xovef"), SubResource("Resource_agacb")],
+"roll": [SubResource("Resource_7ejyf"), SubResource("Resource_7ejyf"), SubResource("Resource_7ejyf"), SubResource("Resource_7ejyf"), SubResource("Resource_7ejyf"), SubResource("Resource_7ejyf"), SubResource("Resource_7ejyf"), SubResource("Resource_7ejyf")],
+"roll_idle": [SubResource("Resource_4ss7g")],
+"roll_in": [SubResource("Resource_ul35o"), SubResource("Resource_j8wb7"), SubResource("Resource_lbcpl"), SubResource("Resource_y6wm0"), SubResource("Resource_yl630"), SubResource("Resource_yl630"), SubResource("Resource_yl630"), SubResource("Resource_yl630")],
+"roll_out": [SubResource("Resource_1h5e6"), SubResource("Resource_1h5e6"), SubResource("Resource_1h5e6"), SubResource("Resource_1h5e6"), SubResource("Resource_1h5e6"), SubResource("Resource_gnty2"), SubResource("Resource_5qcea"), SubResource("Resource_mg8ox")],
+"run": [SubResource("Resource_6flal"), SubResource("Resource_vdat5"), SubResource("Resource_0dfe3"), SubResource("Resource_v8ood"), SubResource("Resource_6flal"), SubResource("Resource_nnor0"), SubResource("Resource_8j0o7"), SubResource("Resource_t7u47")],
+"shield": [SubResource("Resource_h36e4"), SubResource("Resource_h36e4")],
+"shield_in": [SubResource("Resource_o70xp"), SubResource("Resource_s2bvk"), SubResource("Resource_nk6gb"), SubResource("Resource_gwsp2"), SubResource("Resource_dvq2r"), SubResource("Resource_gdtfy"), SubResource("Resource_0jn4q"), SubResource("Resource_0yj8u"), SubResource("Resource_tu30l")],
+"shield_out": [SubResource("Resource_g1lie"), SubResource("Resource_g1lie"), SubResource("Resource_g1lie"), SubResource("Resource_g1lie"), SubResource("Resource_n4ufd"), SubResource("Resource_pwm16"), SubResource("Resource_tceq6"), SubResource("Resource_6ty0o"), SubResource("Resource_g1lie"), SubResource("Resource_g1lie"), SubResource("Resource_fd4jc"), SubResource("Resource_ocbj4"), SubResource("Resource_mlpmx")],
+"slash": [null, null, null, null, null, null, null, null, null, null, null, null, null],
+"slash_combo": [null],
+"wall_slide": [null]
+}

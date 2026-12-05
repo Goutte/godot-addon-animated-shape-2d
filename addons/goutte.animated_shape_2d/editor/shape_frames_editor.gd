@@ -6,7 +6,7 @@ class_name ShapeFramesEditor
 ## Dedicated to editing a single AnimatedShape2D.
 ## Will show a list of animation names, and frames for each animation.
 
-const FRAME_SCENE := preload("./shape_frame_editor.tscn")
+const FRAME_EDITOR_SCENE := preload("./shape_frame_editor.tscn")
 
 ## Don't set this below 1.0 or be ready to hunt some bugs.
 const MIN_ZOOM_LEVEL := 1.0
@@ -91,15 +91,43 @@ func update_zoom_buttons():
 func connect_shift_buttons():
 	shift_left_button.pressed.connect(_on_shift_left_button_pressed)
 	shift_right_button.pressed.connect(_on_shift_right_button_pressed)
+	
+	frame_selected.connect(update_shift_buttons.unbind(2))
+	frame_deselected.connect(update_shift_buttons.unbind(2))
+	frame_changed.connect(update_shift_buttons.unbind(2))
 
 
 func disconnect_shift_buttons():
 	shift_left_button.pressed.disconnect(_on_shift_left_button_pressed)
 	shift_right_button.pressed.disconnect(_on_shift_right_button_pressed)
+	
+	frame_selected.disconnect(update_shift_buttons.unbind(2))
+	frame_deselected.disconnect(update_shift_buttons.unbind(2))
+	frame_changed.disconnect(update_shift_buttons.unbind(2))
 
 
-#func update_shift_buttons():
-	#shift_left_button.disabled = …
+func update_shift_buttons():
+	# We have complex activation conditions, so let's start with disabling.
+	shift_left_button.disabled = true
+	shift_right_button.disabled = true
+	
+	var shape_frame_editor := get_selected_frame()
+	if shape_frame_editor == null:
+		return
+	
+	# Closing & clearing this frames editor may trigger a frame_deselected,
+	# which in turn will trigger this update, so we have to be prudent.
+	if animated_shape == null or animated_shape.shape_frames == null:
+		return
+	
+	var shape_frame := animated_shape.shape_frames.get_shape_frame(
+		shape_frame_editor.animation_name, shape_frame_editor.frame_index,
+	)
+	if shape_frame == null:
+		return
+	
+	shift_left_button.disabled = false
+	shift_right_button.disabled = false
 
 
 func clear():
@@ -120,7 +148,7 @@ func clear_shape_frames():
 	# We iterate the container node and not the frames_list to also remove the
 	# initial label helpers that appear when the AnimatedShape2D lacks config.
 	for child in self.frames_container.get_children():
-		self.frames_container.remove_child(child)
+		self.frames_container.remove_child(child)  # don't linger in the tree
 		child.queue_free()
 	self.frames_list.clear()
 
@@ -215,7 +243,7 @@ func rebuild_view_of_animation(animation_name: String):
 	self.frames_button_group = ButtonGroup.new()
 	var frames_count := self.animated_shape.animated_sprite.sprite_frames.get_frame_count(animation_name)
 	for frame_index in frames_count:
-		var frame_scene := FRAME_SCENE.instantiate() as ShapeFrameEditor
+		var frame_scene := FRAME_EDITOR_SCENE.instantiate() as ShapeFrameEditor
 		frame_scene.configure(self.animated_shape, animation_name, frame_index)
 		frame_scene.set_undo_redo(self.editor_plugin.get_undo_redo())
 		frame_scene.set_zoom_level(self.zoom_level)
@@ -322,20 +350,10 @@ func shift_frames(cursor_direction: int, from_frame_index: int) -> Error:
 
 func on_frame_selected(animation_name: String, frame_index: int):
 	frame_selected.emit(animation_name, frame_index)
-	# Below could be a subscriber to the above signal?
-	var shape_frame := animated_shape.shape_frames.get_shape_frame(
-		animation_name, frame_index,
-	)
-	if shape_frame != null:
-		shift_left_button.disabled = false
-		shift_right_button.disabled = false
 
 
 func on_frame_deselected(animation_name: String, frame_index: int):
 	frame_deselected.emit(animation_name, frame_index)
-	# Below could be a subscriber to the above signal?
-	shift_left_button.disabled = true
-	shift_right_button.disabled = true
 
 
 func on_frame_changed(animation_name: String, frame_index: int):
@@ -360,9 +378,6 @@ func _on_animation_names_item_list_item_selected(index: int):
 func _on_zoom_less_button_pressed():
 	var new_zoom_level := self.zoom_level - 1.0
 	# NOTE: current zoom logic in TextureRect won't allow going below 1
-	#if self.zoom_level <= 1.0:
-		#new_zoom_level = self.zoom_level * 0.5
-	#new_zoom_level = max(0.125, new_zoom_level)
 	new_zoom_level = max(MIN_ZOOM_LEVEL, new_zoom_level)
 	new_zoom_level = min(MAX_ZOOM_LEVEL, new_zoom_level)
 	set_zoom_level(new_zoom_level)
