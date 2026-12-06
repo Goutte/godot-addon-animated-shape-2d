@@ -44,7 +44,7 @@ data = {
 metadata/_custom_type_script = "uid://dhd0ncuqcbifq"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_14pf6"]
-size = Vector2(11, 29)
+size = Vector2(12, 29)
 
 [node name="Character" type="CharacterBody2D" unique_id=2139896357]
 metadata/_edit_lock_ = true
@@ -73,7 +73,7 @@ metadata/_custom_type_script = "uid://dwfqfcls884qg"
 
 [node name="HurtboxShape2D" type="CollisionShape2D" parent="." unique_id=1356160382]
 visible = false
-position = Vector2(0.5, -17.5)
+position = Vector2(0, -17.5)
 shape = SubResource("RectangleShape2D_14pf6")
 debug_color = Color(0.15169975, 0.6330557, 0.36910814, 0.41960785)
 

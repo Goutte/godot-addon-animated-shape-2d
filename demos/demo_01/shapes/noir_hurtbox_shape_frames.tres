@@ -5,7 +5,7 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bohks"]
 resource_local_to_scene = true
-size = Vector2(14, 14)
+size = Vector2(12, 12)
 
 [sub_resource type="Resource" id="Resource_gi6hv"]
 script = ExtResource("1_qapc4")
@@ -14,7 +14,7 @@ shape = SubResource("RectangleShape2D_bohks")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k64n6"]
 resource_local_to_scene = true
-size = Vector2(14, 14)
+size = Vector2(12, 12)
 
 [sub_resource type="Resource" id="Resource_044ke"]
 script = ExtResource("1_qapc4")
@@ -23,7 +23,7 @@ shape = SubResource("RectangleShape2D_k64n6")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c55yj"]
 resource_local_to_scene = true
-size = Vector2(14, 14)
+size = Vector2(12, 12)
 
 [sub_resource type="Resource" id="Resource_877bd"]
 script = ExtResource("1_qapc4")
@@ -72,7 +72,7 @@ position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_v3i8n")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6i5kr"]
-size = Vector2(10, 10)
+size = Vector2(12, 12)
 
 [sub_resource type="Resource" id="Resource_kxgfp"]
 script = ExtResource("1_qapc4")
@@ -80,12 +80,36 @@ position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_6i5kr")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kcmpu"]
-size = Vector2(10, 10)
+size = Vector2(12, 12)
 
 [sub_resource type="Resource" id="Resource_spad7"]
 script = ExtResource("1_qapc4")
 position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_kcmpu")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fq1bn"]
+size = Vector2(12, 12)
+
+[sub_resource type="Resource" id="Resource_1tunp"]
+script = ExtResource("1_qapc4")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_fq1bn")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1tunp"]
+size = Vector2(12, 13)
+
+[sub_resource type="Resource" id="Resource_jourk"]
+script = ExtResource("1_qapc4")
+position = Vector2(0, -10.5)
+shape = SubResource("RectangleShape2D_1tunp")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl0yc"]
+size = Vector2(12, 21)
+
+[sub_resource type="Resource" id="Resource_6mhxs"]
+script = ExtResource("1_qapc4")
+position = Vector2(0, -13.5)
+shape = SubResource("RectangleShape2D_fl0yc")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fhcyd"]
 size = Vector2(12, 12)
@@ -102,6 +126,54 @@ size = Vector2(12, 12)
 script = ExtResource("1_qapc4")
 position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_mbw5s")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dmq6n"]
+size = Vector2(12, 25)
+
+[sub_resource type="Resource" id="Resource_6qnip"]
+script = ExtResource("1_qapc4")
+position = Vector2(0, -15.5)
+shape = SubResource("RectangleShape2D_dmq6n")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_500xb"]
+size = Vector2(12, 21)
+
+[sub_resource type="Resource" id="Resource_8isgs"]
+script = ExtResource("1_qapc4")
+position = Vector2(0, -13.5)
+shape = SubResource("RectangleShape2D_500xb")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jourk"]
+size = Vector2(12, 14)
+
+[sub_resource type="Resource" id="Resource_fl0yc"]
+script = ExtResource("1_qapc4")
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_jourk")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6mhxs"]
+size = Vector2(12, 12)
+
+[sub_resource type="Resource" id="Resource_dmq6n"]
+script = ExtResource("1_qapc4")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_6mhxs")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6qnip"]
+size = Vector2(12, 12)
+
+[sub_resource type="Resource" id="Resource_500xb"]
+script = ExtResource("1_qapc4")
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_6qnip")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8isgs"]
+size = Vector2(12, 12)
+
+[sub_resource type="Resource" id="Resource_n74yc"]
+script = ExtResource("1_qapc4")
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_8isgs")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lkgxh"]
 size = Vector2(14, 30)
@@ -304,13 +376,16 @@ data = {
 "air_slash_up": [SubResource("Resource_877bd"), SubResource("Resource_877bd"), SubResource("Resource_877bd"), SubResource("Resource_877bd"), SubResource("Resource_877bd"), SubResource("Resource_877bd"), SubResource("Resource_877bd"), SubResource("Resource_877bd"), SubResource("Resource_877bd"), SubResource("Resource_877bd"), SubResource("Resource_877bd"), SubResource("Resource_877bd"), SubResource("Resource_877bd")],
 "die": [SubResource("Resource_0v2ku"), SubResource("Resource_0v2ku"), SubResource("Resource_0v2ku"), SubResource("Resource_0v2ku"), SubResource("Resource_0v2ku"), SubResource("Resource_0v2ku"), SubResource("Resource_0v2ku"), SubResource("Resource_0v2ku"), SubResource("Resource_0v2ku")],
 &"fall": [null, null],
+&"idle": [null, null, null, null, null],
 "idle_front": [null, null],
 "jump_ascent": [SubResource("Resource_i4p2t"), SubResource("Resource_j5dbe"), SubResource("Resource_1wpro"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h"), SubResource("Resource_lr73h")],
 "jump_descent": [SubResource("Resource_kxgfp"), SubResource("Resource_kxgfp"), SubResource("Resource_kxgfp"), SubResource("Resource_kxgfp"), SubResource("Resource_kxgfp"), SubResource("Resource_kxgfp"), SubResource("Resource_kxgfp"), SubResource("Resource_kxgfp")],
 "jump_flight": [SubResource("Resource_spad7"), SubResource("Resource_spad7"), SubResource("Resource_spad7"), SubResource("Resource_spad7"), SubResource("Resource_spad7"), SubResource("Resource_spad7"), SubResource("Resource_spad7"), SubResource("Resource_spad7")],
-"landing": [null, null, null, null, null],
+"landing": [SubResource("Resource_1tunp"), SubResource("Resource_1tunp"), SubResource("Resource_1tunp"), SubResource("Resource_1tunp"), SubResource("Resource_1tunp"), SubResource("Resource_jourk"), SubResource("Resource_6mhxs")],
 "roll": [SubResource("Resource_gwt47"), SubResource("Resource_gwt47"), SubResource("Resource_gwt47"), SubResource("Resource_gwt47"), SubResource("Resource_gwt47"), SubResource("Resource_gwt47"), SubResource("Resource_gwt47"), SubResource("Resource_gwt47")],
 "roll_idle": [SubResource("Resource_iu0ef")],
+&"roll_in": [SubResource("Resource_6qnip"), SubResource("Resource_8isgs"), SubResource("Resource_fl0yc"), SubResource("Resource_dmq6n"), SubResource("Resource_dmq6n"), SubResource("Resource_dmq6n"), SubResource("Resource_dmq6n"), SubResource("Resource_dmq6n")],
+&"roll_out": [SubResource("Resource_500xb"), SubResource("Resource_500xb"), SubResource("Resource_500xb"), SubResource("Resource_500xb"), SubResource("Resource_500xb"), SubResource("Resource_n74yc")],
 "run": [SubResource("Resource_0fk8m"), SubResource("Resource_2rgwm"), SubResource("Resource_4xpxh"), SubResource("Resource_jnk8g"), SubResource("Resource_nm3jq"), SubResource("Resource_l3ian"), SubResource("Resource_j7duc"), SubResource("Resource_l3ian")],
 "shield": [SubResource("Resource_valjv"), SubResource("Resource_valjv")],
 "shield_in": [SubResource("Resource_nh3a4"), SubResource("Resource_nh3a4"), SubResource("Resource_hfqgm"), SubResource("Resource_hfqgm"), SubResource("Resource_8w55l"), SubResource("Resource_dht0w"), SubResource("Resource_3mjka"), SubResource("Resource_m8qug"), SubResource("Resource_0yugo")],
