@@ -64,7 +64,7 @@ position = Vector2(0.5, -9.5)
 shape = SubResource("RectangleShape2D_ggh2v")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v3i8n"]
-size = Vector2(10, 10)
+size = Vector2(12, 12)
 
 [sub_resource type="Resource" id="Resource_lr73h"]
 script = ExtResource("1_qapc4")
@@ -387,6 +387,7 @@ data = {
 &"roll_in": [SubResource("Resource_6qnip"), SubResource("Resource_8isgs"), SubResource("Resource_fl0yc"), SubResource("Resource_dmq6n"), SubResource("Resource_dmq6n"), SubResource("Resource_dmq6n"), SubResource("Resource_dmq6n"), SubResource("Resource_dmq6n")],
 &"roll_out": [SubResource("Resource_500xb"), SubResource("Resource_500xb"), SubResource("Resource_500xb"), SubResource("Resource_500xb"), SubResource("Resource_500xb"), SubResource("Resource_n74yc")],
 "run": [SubResource("Resource_0fk8m"), SubResource("Resource_2rgwm"), SubResource("Resource_4xpxh"), SubResource("Resource_jnk8g"), SubResource("Resource_nm3jq"), SubResource("Resource_l3ian"), SubResource("Resource_j7duc"), SubResource("Resource_l3ian")],
+&"run_takeoff": [null, null, null],
 "shield": [SubResource("Resource_valjv"), SubResource("Resource_valjv")],
 "shield_in": [SubResource("Resource_nh3a4"), SubResource("Resource_nh3a4"), SubResource("Resource_hfqgm"), SubResource("Resource_hfqgm"), SubResource("Resource_8w55l"), SubResource("Resource_dht0w"), SubResource("Resource_3mjka"), SubResource("Resource_m8qug"), SubResource("Resource_0yugo")],
 "shield_out": [SubResource("Resource_top82"), SubResource("Resource_tjo30"), SubResource("Resource_5cr77"), SubResource("Resource_1kct3"), SubResource("Resource_xrxin"), SubResource("Resource_rwo4j"), SubResource("Resource_rwo4j"), SubResource("Resource_rwo4j"), SubResource("Resource_rwo4j"), SubResource("Resource_rwo4j"), SubResource("Resource_rwo4j"), SubResource("Resource_fe026"), SubResource("Resource_nf2ke")]
