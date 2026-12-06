@@ -70,6 +70,7 @@ color = Color(0.341176, 0.341176, 0.341176, 1)
 unique_name_in_owner = true
 auto_translate_mode = 2
 light_mask = 0
+texture_filter = 1
 layout_mode = 2
 localize_numeral_system = false
 mouse_filter = 2
@@ -94,7 +95,7 @@ mouse_filter = 2
 [node name="LinkMarker" type="TextureRect" parent="VBoxContainer/MarginContainer/Control" unique_id=284922173]
 unique_name_in_owner = true
 visible = false
-self_modulate = Color(1, 1, 0, 1)
+texture_filter = 1
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0
@@ -102,6 +103,26 @@ anchor_right = 1.0
 offset_top = 4.0
 offset_right = -4.0
 grow_horizontal = 0
+tooltip_text = "All the frames marked with this icon are linked together ;
+that is, if you change one, they will all change.
+To paste without linking, maintain CTRL when pressing the Paste button,
+and it will make a deep copy instead of a shallow (linked) one."
+texture = ExtResource("2_3bsnw")
+metadata/_edit_lock_ = true
+
+[node name="LinkMarkerOutline" type="TextureRect" parent="VBoxContainer/MarginContainer/Control/LinkMarker" unique_id=1984833196]
+self_modulate = Color(0, 0, 0, 1)
+show_behind_parent = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -16.0
+offset_bottom = 16.0
+grow_horizontal = 0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.3, 1.3)
 tooltip_text = "All the frames marked with this icon are linked together ;
 that is, if you change one, they will all change.
 To paste without linking, maintain CTRL when pressing the Paste button,
