@@ -111,6 +111,7 @@ func update_shift_buttons():
 	shift_left_button.disabled = true
 	shift_right_button.disabled = true
 	
+	# Now we check our various activation conditions, and return when they fail.
 	var shape_frame_editor := get_selected_frame()
 	if shape_frame_editor == null:
 		return
@@ -120,14 +121,26 @@ func update_shift_buttons():
 	if animated_shape == null or animated_shape.shape_frames == null:
 		return
 	
+	# Maybe there's no shape frame to shift at all ?
 	var shape_frame := animated_shape.shape_frames.get_shape_frame(
 		shape_frame_editor.animation_name, shape_frame_editor.frame_index,
 	)
 	if shape_frame == null:
 		return
 	
-	shift_left_button.disabled = false
-	shift_right_button.disabled = false
+	if animated_shape.animated_sprite == null:
+		return
+	if animated_shape.animated_sprite.sprite_frames == null:
+		return
+	var amount_of_frames := animated_shape.animated_sprite.sprite_frames.get_frame_count(
+		shape_frame_editor.animation_name,
+	)
+	
+	# Finally, let's enable the buttons, if they pass their final condition.
+	if shape_frame_editor.frame_index > 0:
+		shift_left_button.disabled = false
+	if shape_frame_editor.frame_index < amount_of_frames - 1:
+		shift_right_button.disabled = false
 
 
 func clear():
