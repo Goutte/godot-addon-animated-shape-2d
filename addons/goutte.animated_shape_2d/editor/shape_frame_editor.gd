@@ -335,16 +335,6 @@ func inspect_shape_frame():
 	EditorInterface.edit_resource(shape_frame)
 
 
-## The UndoRedo does not like when we use different objects, so we wrap this method here.
-#func set_shape_frame(animation_name: StringName, frame_index: int):
-	#self.animated_shape.shape_frames.set_(animation_name, frame_index)
-
-
-## The UndoRedo does not like when we use different objects, so we wrap this method here.
-func remove_shape_frame():
-	self.animated_shape.shape_frames.remove_shape_frame(self.animation_name, self.frame_index)
-
-
 #  _______             _
 # |__   __|           | |
 #    | |_ __ __ _  ___| | _____ _ __
@@ -647,8 +637,10 @@ func _on_create_button_pressed():
 		shape_frame.shape = RectangleShape2D.new()
 	if self.undo_redo != null:
 		self.undo_redo.create_action(
-			tr("Create Shape Frame"), UndoRedo.MERGE_DISABLE, self.animated_shape,
+			tr(&"Create Shape Frame"), UndoRedo.MERGE_DISABLE, self.animated_shape,
 		)
+		# NOTE: do NOT use methods on self like [self, &"set_shape_frame"]
+		#       as this editor instance might have been freed.
 		self.undo_redo.add_do_method(
 			self.animated_shape.shape_frames, &"set_shape_frame",
 			self.animation_name, self.frame_index, shape_frame,
@@ -685,61 +677,27 @@ func _on_paste_button_pressed():
 	if not (pasted_shape_frame is ShapeFrame2D):
 		return
 	
-	if Input.is_key_pressed(KEY_CTRL) or Input.is_key_pressed(KEY_META):
+	if Input.is_key_pressed(KEY_CTRL):
 		pasted_shape_frame = pasted_shape_frame.duplicate(true)
 	
 	if self.undo_redo != null:
 		self.undo_redo.create_action(
 			tr(&"Paste Shape Frame"), UndoRedo.MERGE_DISABLE, self,
 		)
-		#self.undo_redo.add_do_method(
-			#self, &"disconnect_from_shape_frame",
-		#)
+		# NOTE: do NOT use methods on self like [self, &"set_shape_frame"]
+		#       as this editor instance might have been freed.
 		self.undo_redo.add_do_method(
-			self, &"set_shape_frame",
-			pasted_shape_frame,
+			self.animated_shape.shape_frames, &"set_shape_frame",
+			self.animation_name, self.frame_index, pasted_shape_frame,
 		)
-		#self.undo_redo.add_do_method(
-			#self, &"connect_to_shape_frame",
-		#)
-		#self.undo_redo.add_do_method(
-			#self, &"update",
-		#)
-		#self.undo_redo.add_do_method(
-			#self, &"inspect_shape_frame",
-		#)
-		#self.undo_redo.add_do_method(
-			#self, &"emit_changed",
-		#)
-		#self.undo_redo.add_undo_method(
-			#self, &"disconnect_from_shape_frame",
-		#)
 		self.undo_redo.add_undo_method(
-			self, &"set_shape_frame",
-			previous_shape_frame,
+			self.animated_shape.shape_frames, &"set_shape_frame",
+			self.animation_name, self.frame_index, previous_shape_frame,
 		)
-		#self.undo_redo.add_undo_method(
-			#self, &"connect_to_shape_frame",
-		#)
-		#self.undo_redo.add_undo_method(
-			#self, &"update",
-		#)
-		#self.undo_redo.add_undo_method(
-			#self, &"inspect_shape_frame",
-		#)
-		#self.undo_redo.add_undo_method(
-			#self, &"emit_changed",
-		#)
 		self.undo_redo.commit_action()
 	else:
 		# Same as above, without the UndoRedo shenanigans.
-		#disconnect_from_shape_frame()
-		self.animated_shape.shape_frames.set_shape_frame(
-			self.animation_name, self.frame_index, pasted_shape_frame,
-		)
-		#connect_to_shape_frame()
-		#update()
-		#emit_changed()
+		set_shape_frame(pasted_shape_frame)
 
 
 func _on_delete_button_pressed():
@@ -751,41 +709,17 @@ func _on_delete_button_pressed():
 		self.undo_redo.create_action(
 			tr(&"Delete Shape Frame"), UndoRedo.MERGE_DISABLE, self,
 		)
+		# NOTE: best not use methods on self like [self, &"remove_shape_frame"]
+		#       as this editor instance might have been freed.
 		self.undo_redo.add_do_method(
-			self, &"disconnect_from_shape_frame",
-		)
-		self.undo_redo.add_do_method(
-			self, &"remove_shape_frame",
-		)
-		self.undo_redo.add_do_method(
-			self, &"update",
-		)
-		self.undo_redo.add_do_method(
-			self, &"inspect_shape_frame",
-		)
-		self.undo_redo.add_do_method(
-			self, &"emit_changed",
+			self.animated_shape.shape_frames, &"set_shape_frame",
+			self.animation_name, self.frame_index, null,
 		)
 		self.undo_redo.add_undo_method(
-			self, &"set_shape_frame",
-			shape_frame,
-		)
-		#self.undo_redo.add_undo_method(
-			#self, &"connect_to_shape_frame",
-		#)
-		self.undo_redo.add_undo_method(
-			self, &"update",
-		)
-		self.undo_redo.add_undo_method(
-			self, &"inspect_shape_frame",
-		)
-		self.undo_redo.add_undo_method(
-			self, &"emit_changed",
+			self.animated_shape.shape_frames, &"set_shape_frame",
+			self.animation_name, self.frame_index, shape_frame,
 		)
 		self.undo_redo.commit_action()
 	else:
 		# Same as above, but without the UndoRedo shenanigans
-		#disconnect_from_shape_frame()
-		remove_shape_frame()
-		#update()
-		#emit_changed()
+		set_shape_frame(null)
